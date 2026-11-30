@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Redirecting…</title>
+<p id="m">接続先を確認中…</p>
+<script>
+const GIST_ID = "あなたのGIST_ID";
+fetch(`https://api.github.com/gists/${GIST_ID}`)
+  .then(r => r.json())
+  .then(d => {
+    const url = d.files["url.txt"].content.trim();
+    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(url)) throw new Error("bad url");
+    location.replace(url);
+  })
+  .catch(() => {
+    document.getElementById("m").textContent = "今はつながりません（PCが停止中かもしれません）";
+  });
+</script>
