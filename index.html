@@ -1,11 +1,24 @@
 <!doctype html>
+<html lang="ja">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redirecting…</title>
-<p id="m">接続先を確認中…</p>
+<style>
+  body { font-family: sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; background: #111; color: #eee; }
+  button { padding: 8px 16px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div style="text-align:center">
+  <p id="m">接続先を確認中…</p>
+  <button id="b" style="display:none" onclick="location.reload()">再読み込み</button>
+</div>
 <script>
-const GIST_ID = "あなたのGIST_ID";
-fetch(`https://api.github.com/gists/${GIST_ID}`)
-  .then(r => r.json())
+const GIST_ID = "548a011caf4872eb0eca4bb5e1e8877b";
+
+fetch("https://api.github.com/gists/" + GIST_ID, { cache: "no-store" })
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => {
     const url = d.files["url.txt"].content.trim();
     if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(url)) throw new Error("bad url");
@@ -13,5 +26,8 @@ fetch(`https://api.github.com/gists/${GIST_ID}`)
   })
   .catch(() => {
     document.getElementById("m").textContent = "今はつながりません（PCが停止中かもしれません）";
+    document.getElementById("b").style.display = "";
   });
 </script>
+</body>
+</html>
